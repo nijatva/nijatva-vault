@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nijatva.vault">
+
+    <!--
+        Nijatva Vault — one secure space for every Nijatva app.
+
+        No INTERNET permission: nothing leaves the device.
+        No READ/WRITE_EXTERNAL_STORAGE: files come in and out through the
+        system document picker (SAF), which grants per-file access.
+    -->
+
+    <!-- Signature permission: only apps signed with the same key can talk to the vault. -->
+    <permission
+        android:name="com.nijatva.vault.permission.ACCESS_VAULT"
+        android:label="Nijatva Vault access"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.nijatva.vault.permission.ACCESS_VAULT" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- The suite apps we show in Security → Connected apps. -->
+    <queries>
+        <package android:name="com.nijatva.gallery" />
+        <package android:name="com.nijatva.photos" />
+        <package android:name="com.nijatva.camera" />
+        <package android:name="com.nijatva.file" />
+        <package android:name="com.nijatva.notes" />
+        <package android:name="com.nijatva.browser" />
+        <package android:name="com.nijatva.messages" />
+        <package android:name="com.nijatva.contacts" />
+        <package android:name="com.nijatva.video" />
+        <package android:name="com.nijatva.music.player" />
+        <package android:name="com.nijatva.launcher" />
+    </queries>
+
+    <application
+        android:name=".VaultApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Nijatva Vault"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <activity
+            android:name=".UnlockActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".VaultActivity" android:exported="false" />
+        <activity android:name=".ViewerActivity" android:exported="false" />
+        <activity android:name=".CategoryActivity" android:exported="false" />
+        <activity android:name=".CalcActivity" android:exported="false" />
+        <activity android:name=".NoteActivity" android:exported="false" />
+        <activity android:name=".SecurityActivity" android:exported="false" />
+
+        <!-- Disguise: one launcher entry is enabled at a time, so the label can
+             switch without reinstalling the app. -->
+        <activity-alias android:name=".AliasCalc" android:enabled="false"
+            android:exported="true" android:label="Calculator"
+            android:icon="@mipmap/ic_launcher" android:targetActivity=".UnlockActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".AliasCompass" android:enabled="false"
+            android:exported="true" android:label="Compass"
+            android:icon="@mipmap/ic_launcher" android:targetActivity=".UnlockActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".AliasNotes" android:enabled="false"
+            android:exported="true" android:label="Quick Notes"
+            android:icon="@mipmap/ic_launcher" android:targetActivity=".UnlockActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Vault SDK: how other Nijatva apps reach the vault. -->
+        <provider
+            android:name=".VaultProvider"
+            android:authorities="com.nijatva.vault.provider"
+            android:exported="true"
+            android:readPermission="com.nijatva.vault.permission.ACCESS_VAULT"
+            android:writePermission="com.nijatva.vault.permission.ACCESS_VAULT" />
+
+        <!-- Hands a decrypted temporary copy to a viewer app, by URI grant only. -->
+        <provider
+            android:name=".VaultViewProvider"
+            android:authorities="com.nijatva.vault.view"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
