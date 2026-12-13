@@ -1,0 +1,25 @@
+# Copies that already exist, and are allowed until the app is migrated.
+# This file may only shrink. Adding a line is how the ratchet stops working.
+#
+# app-slug:path-inside-that-repo
+
+ai:app/src/main/java/com/nijatva/ai/Ui.java
+camera:app/src/main/java/com/nijatva/signature/Signature.java
+camera:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+contacts:app/src/main/java/com/nijatva/signature/Signature.java
+contacts:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+dialer:app/src/main/java/com/nijatva/signature/Signature.java
+dialer:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+file:app/src/main/java/com/nijatva/file/Ui.java
+file:app/src/main/java/com/nijatva/signature/Signature.java
+file:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+gallery:app/src/main/java/com/nijatva/gallery/ui/Ui.kt
+gallery:app/src/main/java/com/nijatva/signature/Signature.java
+gallery:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+keyboard:app/libs/signature-release.aar
+keyboard:app/src/main/kotlin/com/nijatva/keyboard/Ui.kt
+messages:app/src/main/java/com/nijatva/signature/Signature.java
+messages:app/src/main/java/com/nijatva/signature/SignatureTheme.java
+notes:app/src/main/kotlin/in/nijatva/notes/Ui.kt
+settings:app/src/main/java/com/nijatva/settings/Ui.kt
+vault:app/src/main/java/com/nijatva/vault/Ui.kt

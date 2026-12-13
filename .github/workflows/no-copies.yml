@@ -1,0 +1,29 @@
+name: no-copies
+
+# The shared components live in nijatva-core. An app that copies one instead of depending on it
+# will drift, and the copies already have: the file manager ended up with a different accent set
+# from the dialer, and the two looked like different products.
+#
+# This runs in every app repository. A copy that is in the baseline passes; anything new fails.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: No app carries its own copy of a shared component
+        run: python3 tools/check-no-copies.py . --baseline tools/copies-baseline.txt
