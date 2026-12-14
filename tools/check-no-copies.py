@@ -74,10 +74,30 @@ def scan(root: Path) -> list[tuple[str, str]]:
 
 
 def read_baseline(path: Path | None) -> set[str]:
+    """Every baselined path, in both the forms a baseline is written in.
+
+    One baseline file is shared by every repository, so its lines carry the repository name:
+
+        file:app/src/main/java/com/nijatva/file/Ui.java
+
+    Inside that repository the path the scan produces has no prefix:
+
+        app/src/main/java/com/nijatva/file/Ui.java
+
+    Comparing the two directly meant every baselined copy still failed the check, which is the
+    opposite of what a baseline is for. Both forms are accepted here.
+    """
     if path is None or not path.is_file():
         return set()
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("#")}
+    known: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        known.add(line)
+        if ":" in line:
+            known.add(line.split(":", 1)[1])
+    return known
 
 
 def main() -> int:
