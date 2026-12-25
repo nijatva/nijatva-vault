@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The background layer. It covers the whole 108dp canvas, because the launcher mask crops it
+     to whatever shape the phone uses and a background that stops short shows a seam. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z" android:fillColor="#F0EEF4" />
+</vector>
